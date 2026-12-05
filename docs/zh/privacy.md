@@ -4,7 +4,7 @@ outline: false
 
 # 隐私政策
 
-*最近更新：2026 年 11 月 13 日 · 适用于 iPhone、iPad 版，Mac 版和 Windows 版 RodentFlow*
+*最近更新：2026 年 12 月 5 日 · 适用于 iPhone、iPad 版，Mac 版和 Windows 版 RodentFlow*
 
 **简而言之：RodentFlow 不收集、不传输、不共享任何数据。视频、结果和你填写的一切都留在你的 iPhone、iPad、Mac 或 Windows 电脑上。**
 
@@ -49,7 +49,7 @@ RodentFlow 是开源软件，见[源代码](./source.md)；Windows 版见 [Roden
 - Windows 版 RodentFlow **在原位置**读取你添加的视频，从不修改它们。视频画面由 ffmpeg 和 ffprobe 读取，它们是在你电脑上本地运行的程序。
 - 设置和工作区（项目、测试和你填写的信息）保存在 Windows 用户目录的 `%LOCALAPPDATA%\RodentFlow` 中；Microsoft Store 版中，Windows 可能把它们放在 `%LOCALAPPDATA%\Packages` 下 App 自己的数据里。分析结果保存到 `文档\RodentFlow` 或你选择的文件夹，导出文件保存到你选择的文件夹。
 - Windows 版不含任何联网代码。App 启动失败时，错误只写入同一文件夹中的本地文件 `startup-error.log`。
-- Microsoft Store 和 Windows 由 Microsoft 运营。通过 Store 下载和更新 App，以及 Windows 自身发送的诊断数据，适用 [Microsoft 隐私声明](https://privacy.microsoft.com/zh-cn/privacystatement)和你的 Windows 隐私设置。Microsoft 可能通过 Partner Center 向开发者提供汇总报告，例如安装次数和崩溃统计；开发者只用它们发现和修复问题。
+- Microsoft Store 和 Windows 由 Microsoft 运营。通过 Store 下载和更新 App，以及 Windows 自身发送的诊断数据，适用 [Microsoft 隐私声明](https://privacy.microsoft.com/zh-cn/privacystatement)和你的 Windows 隐私设置。Microsoft 可能通过 Partner Center 向开发者提供汇总报告，例如安装次数和崩溃统计；开发者用它们发现和修复问题，并在网站首页显示累计下载次数。
 
 Windows 版的完整政策（列出 App 保存的每个文件）见 [PRIVACY.md](https://github.com/seesaw-earth/RodentFlow-Windows/blob/main/PRIVACY.md)。
 

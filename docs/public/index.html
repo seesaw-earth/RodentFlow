@@ -121,6 +121,8 @@ p{margin:0}
 .btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4)}
 .btn.solid{background:#fff;color:var(--night);border-color:#fff}
 .btn.solid:hover{background:#dfe9ff}
+.dl-count{margin-top:.85rem;font:500 .92rem/1.45 var(--display);color:var(--on-night-2);font-variant-numeric:tabular-nums}
+.dl-count b{font-weight:600;color:#fff}
 @media (max-width:760px){.hero-row{grid-template-columns:1fr}}
 
 .hero{padding-bottom:clamp(1.5rem,3vw,2.5rem)}
@@ -571,6 +573,7 @@ footer.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h5v5c0 3-1.5 5-4 6M14 6h5v5c0 3-1.5 5-4 6"/></svg>
             Cite</a>
         </div>
+        <p class="dl-count" id="dl-count" hidden title="App Store: first-time downloads on iPhone, iPad and Mac (App Store Connect). Microsoft Store: acquisitions (Partner Center). Re-downloads and updates are not counted."></p>
       </div>
     </div>
   </div>
@@ -1867,6 +1870,37 @@ copyBtn.addEventListener("click", async () => {
   new ResizeObserver(measure).observe(track);
   still.addEventListener("change", run);
   measure(); paint(); run();
+})();
+</script>
+<script>
+/* Download totals under the store buttons, read from downloads.json, which is updated by hand
+   (App Store Connect: first-time downloads; Partner Center: acquisitions, app cumulative).
+   A store whose count is null is left out; the line stays hidden while there is no number. */
+(() => {
+  const el = document.getElementById("dl-count");
+  if (!el || !window.fetch) return;
+  const STORES = [["appStore", "App Store"], ["microsoftStore", "Microsoft Store"]];
+  fetch("downloads.json", { cache: "no-cache" })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => {
+      if (!d) return;
+      const shown = STORES.filter(([k]) => d[k] && Number.isFinite(d[k].count) && d[k].count >= 0);
+      if (!shown.length) return;
+      el.append("Downloads so far: ");
+      shown.forEach(([k, label], i) => {
+        if (i) el.append(" · ");
+        const b = document.createElement("b");
+        b.textContent = d[k].count.toLocaleString("en-US");
+        el.append(label.replace(/ /g, "\u00a0") + "\u00a0", b);   // keep "Microsoft Store 567" on one line
+      });
+      const dates = shown.map(([k]) => d[k].asOf).filter(s => /^\d{4}-\d{2}-\d{2}$/.test(s || "")).sort();
+      if (dates.length) {
+        const t = new Date(dates[0] + "T00:00:00Z");
+        el.append(" · as\u00a0of\u00a0" + t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).replace(/ /g, "\u00a0"));
+      }
+      el.hidden = false;
+    })
+    .catch(() => {});
 })();
 </script>
 </body>

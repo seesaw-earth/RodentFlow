@@ -121,6 +121,8 @@ p{margin:0}
 .btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4)}
 .btn.solid{background:#fff;color:var(--night);border-color:#fff}
 .btn.solid:hover{background:#dfe9ff}
+.dl-count{margin-top:.85rem;font:500 .92rem/1.45 var(--display);color:var(--on-night-2);font-variant-numeric:tabular-nums}
+.dl-count b{font-weight:600;color:#fff}
 @media (max-width:760px){.hero-row{grid-template-columns:1fr}}
 
 .hero{padding-bottom:clamp(1.5rem,3vw,2.5rem)}
@@ -577,6 +579,7 @@ footer.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h5v5c0 3-1.5 5-4 6M14 6h5v5c0 3-1.5 5-4 6"/></svg>
             引用</a>
         </div>
+        <p class="dl-count" id="dl-count" hidden title="App Store：iPhone、iPad 和 Mac 上的首次下载（App Store Connect）。Microsoft Store：获取次数（Partner Center）。不含重新下载和更新。"></p>
       </div>
     </div>
   </div>
@@ -1873,6 +1876,38 @@ copyBtn.addEventListener("click", async () => {
   new ResizeObserver(measure).observe(track);
   still.addEventListener("change", run);
   measure(); paint(); run();
+})();
+</script>
+<script>
+/* Download totals under the store buttons, read from ../downloads.json (see the English home page). */
+(() => {
+  const el = document.getElementById("dl-count");
+  if (!el || !window.fetch) return;
+  const STORES = [["appStore", "App Store"], ["microsoftStore", "Microsoft Store"]];
+  fetch("../downloads.json", { cache: "no-cache" })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => {
+      if (!d) return;
+      const shown = STORES.filter(([k]) => d[k] && Number.isFinite(d[k].count) && d[k].count >= 0);
+      if (!shown.length) return;
+      el.append("累计下载：");
+      shown.forEach(([k, label], i) => {
+        if (i) el.append(" · ");
+        const b = document.createElement("b");
+        b.textContent = d[k].count.toLocaleString("zh-CN");
+        el.append(label.replace(/ /g, "\u00a0") + "\u00a0", b);   // keep "Microsoft Store 567" on one line
+      });
+      const dates = shown.map(([k]) => d[k].asOf).filter(s => /^\d{4}-\d{2}-\d{2}$/.test(s || "")).sort();
+      if (dates.length) {
+        const [y, m, day] = dates[0].split("-").map(Number);
+        const span = document.createElement("span");    // Chinese text may wrap between any two characters
+        span.style.whiteSpace = "nowrap";
+        span.textContent = `截至 ${y} 年 ${m} 月 ${day} 日`;
+        el.append(" · ", span);
+      }
+      el.hidden = false;
+    })
+    .catch(() => {});
 })();
 </script>
 </body>

@@ -4,7 +4,7 @@ outline: false
 
 # Privacy policy
 
-*Last updated: 13 November 2026 · applies to RodentFlow for iPhone and iPad, RodentFlow for Mac and RodentFlow for Windows*
+*Last updated: 5 December 2026 · applies to RodentFlow for iPhone and iPad, RodentFlow for Mac and RodentFlow for Windows*
 
 **In short: RodentFlow does not collect, transmit or share any data. Videos, results and everything you enter stay on your iPhone, iPad, Mac or Windows PC.**
 
@@ -49,7 +49,7 @@ See [Where your data lives & backups](./reference/data-and-backups.md) for the e
 - RodentFlow for Windows reads the videos you add **where they are** and never modifies them. Video frames are read by ffmpeg and ffprobe, which run as local programs on your PC.
 - Its settings and workspace (projects, sessions and the details you entered) are saved in your Windows user profile, in `%LOCALAPPDATA%\RodentFlow`; for the Microsoft Store version, Windows may keep them in the app's own package data under `%LOCALAPPDATA%\Packages` instead. Analysis results go to `Documents\RodentFlow` or the folder you choose, and exports to the folders you choose.
 - The Windows app contains no code that connects to the internet. If it fails to start, the error is written only to a local file, `startup-error.log`, in the same folder.
-- The Microsoft Store and Windows are operated by Microsoft. Downloading and updating the app through the Store, and the diagnostic data Windows itself sends, are governed by the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement) and your Windows privacy settings. Microsoft may give the developer aggregate reports in Partner Center, such as the number of installations and crash statistics; the developer uses them only to find and fix problems.
+- The Microsoft Store and Windows are operated by Microsoft. Downloading and updating the app through the Store, and the diagnostic data Windows itself sends, are governed by the [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement) and your Windows privacy settings. Microsoft may give the developer aggregate reports in Partner Center, such as the number of installations and crash statistics; the developer uses them to find and fix problems, and shows the total number of downloads on the home page.
 
 The full policy for Windows, with every file the app keeps, is in [PRIVACY.md](https://github.com/seesaw-earth/RodentFlow-Windows/blob/main/PRIVACY.md).
 
